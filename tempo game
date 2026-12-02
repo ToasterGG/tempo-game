@@ -41,34 +41,42 @@ const sv=()=>{try{localStorage.setItem('tempo1',JSON.stringify(S))}catch(e){}};
 const f=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':Math.floor(n);
 const L=id=>S.lv[id]||0,NM={T:'⏱ Time',P:'⚡ Power',S:'🛡 Safety',A:'🎯 Skill'};
 const N=[
-['slow','T','Slow Burn','🐢',10,20,1.55,l=>`Difficulty ramps ${Math.round((1-.92**l)*100)}% slower`],
-['cryo','T','Cryo Orbs','❄️',8,45,1.6,l=>l?`${(1.2+.8*l).toFixed(1)}% of orbs freeze time`:'Off'],
-['warp','T','Deep Freeze','🧊',6,120,1.7,l=>`Freeze lasts +${l}s, time runs at ${Math.round((.4-.04*l)*100)}%`],
-['gain','P','Shard Rush','💎',20,25,1.5,l=>`+${l*25}% shards per run`],
-['combo','P','Combo Fuel','🔥',10,60,1.6,l=>`${(.5+.1*l).toFixed(1)}x bonus per 10 combo`],
-['midas','P','Midas Touch','👑',10,150,1.65,l=>`${(3+1.2*l).toFixed(1)}% gold orbs (x5 points)`],
-['life','S','Extra Life','❤️',4,40,2.2,l=>`${3+l} lives`],
-['wind','S','Second Wind','🩹',5,100,1.8,l=>l?`Heal 1 life every ${40-5*l} combo`:'Off'],
-['defuse','S','Defuse','🛡️',5,220,1.9,l=>`${l*15}% chance a tapped bomb is safe`],
-['wide','A','Fat Fingers','👆',6,30,1.6,l=>`Tap radius +${l*12}%`],
-['auto','A','Autopop','🤖',8,90,1.6,l=>`${l*6}% of missed orbs pop themselves`],
-['start','A','Head Start','🚀',6,250,1.9,l=>`Start at level ${1+l*2}`],
+['slow','T','Slow Burn','🐢',10,20,1.5,l=>`Difficulty ramps ${Math.round((1-.92**l)*100)}% slower`],
+['cryo','T','Cryo Orbs','❄️',8,40,1.55,l=>l?`${(1.2+.8*l).toFixed(1)}% of orbs freeze time`:'Off'],
+['warp','T','Deep Freeze','🧊',6,100,1.6,l=>`Freeze lasts +${l}s, time runs at ${Math.round((.4-.04*l)*100)}%`],
+['gain','P','Shard Rush','💎',12,25,1.4,l=>`+${l*25}% shards per run`],
+['combo','P','Combo Fuel','🔥',10,50,1.5,l=>`${(.5+.1*l).toFixed(1)}x bonus per 10 combo`],
+['midas','P','Midas Touch','👑',10,100,1.5,l=>`${(3+1.2*l).toFixed(1)}% gold orbs (x5 points)`],
+['life','S','Extra Life','❤️',4,40,2.1,l=>`${3+l} lives`],
+['wind','S','Second Wind','🩹',5,80,1.7,l=>l?`Heal 1 life every ${40-5*l} combo`:'Off'],
+['defuse','S','Defuse','🛡️',5,150,1.8,l=>`${l*15}% chance a tapped bomb is safe`],
+['wide','A','Fat Fingers','👆',6,30,1.5,l=>`Tap radius +${l*12}%`],
+['auto','A','Autopop','🤖',8,80,1.5,l=>`${l*6}% of missed orbs pop themselves`],
+['start','A','Head Start','🚀',6,200,1.7,l=>`Start at level ${1+l*2}`],
+['calm','T','Breathing Room','🌀',6,150,1.6,l=>`Orbs spawn ${l*6}% slower`],
+['feather','T','Featherfall','🍃',8,200,1.5,l=>`Orbs fall ${Math.round((1-.96**l)*100)}% slower`],
+['pts','P','Point Blank','🎯',8,250,1.5,l=>`+${l*10}% points per pop`],
+['chain','P','Chain Reaction','🔗',5,600,1.7,l=>`${l*8}% chance a pop also pops another orb`],
+['shield','S','Aegis','🔰',4,400,1.9,l=>`Start each run with ${l} shield${l==1?'':'s'} that block mistakes`],
+['squad','S','Bomb Squad','💣',5,800,1.6,l=>`${l*10}% fewer bombs`],
+['guard','A','Combo Guard','🧲',6,500,1.55,l=>`${l*10}% chance a mistake keeps your combo`],
+['mile','A','Milestones','🏁',8,600,1.45,l=>`+${(l*.5).toFixed(1)} 💎 × level² at run end`],
 ['cpow','C','Core Power','⚡',999,1,1.6,l=>`+${l*30}% shards`],
 ['ccalm','C','Core Calm','🌙',999,1,1.7,l=>`${Math.round((1-.96**l)*100)}% slower ramp`],
 ['cgold','C','Core Fortune','🍀',999,1,1.7,l=>`+${l*2}% gold orbs`]];
-function fx(){const l=L;return{ramp:.92**l('slow')*.96**l('ccalm'),cp:l('cryo')?.012+.008*l('cryo'):0,fz:.4-.04*l('warp'),ft:3+l('warp')+l('cryo')*.3,gold:.03+.012*l('midas')+.02*l('cgold'),cm:.5+.1*l('combo'),def:.15*l('defuse'),wind:l('wind')?40-5*l('wind'):0,auto:.06*l('auto'),R:54*(1+.12*l('wide')),sm:(1+.25*l('gain'))*(1+.2*S.co)*(1+.3*l('cpow'))}}
+function fx(){const l=L;return{ramp:.92**l('slow')*.96**l('ccalm'),cp:l('cryo')?.012+.008*l('cryo'):0,fz:.4-.04*l('warp'),ft:3+l('warp')+l('cryo')*.3,gold:.03+.012*l('midas')+.02*l('cgold'),cm:.5+.1*l('combo'),def:.15*l('defuse'),wind:l('wind')?40-5*l('wind'):0,auto:.06*l('auto'),R:54*(1+.12*l('wide')),sm:(1+.25*l('gain'))*(1+.2*S.co)*(1+.3*l('cpow')),gap:1+.06*l('calm'),fall:.96**l('feather'),pts:1+.1*l('pts'),chain:.08*l('chain'),sh:l('shield'),bm:1-.1*l('squad'),keep:.1*l('guard'),mile:.5*l('mile')}}
 function snd(fr,d=.07){try{if(!A)return;const o=A.createOscillator(),g=A.createGain();o.frequency.value=fr;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
 function aud(){try{A=A||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
-function play(){aud();F=fx();cf=0;const m=3+L('life');G={d:L('start')*20,t:0,score:0,combo:0,lives:m,m,o:[],sp:.5,fr:0,la:-1,lvl:1+L('start')*2,p:[],pops:0,sk:0,end:0};hub(0);lt=performance.now();requestAnimationFrame(tick)}
+function play(){aud();F=fx();cf=0;const m=3+L('life');G={d:L('start')*20,t:0,score:0,combo:0,lives:m,m,sh:F.sh,o:[],sp:.5,fr:0,la:-1,lvl:1+L('start')*2,p:[],pops:0,sk:0,end:0};hub(0);lt=performance.now();requestAnimationFrame(tick)}
 function tick(n){if(!G)return;const dt=Math.min(.05,(n-lt)/1e3);lt=n;up(dt);if(G){draw();requestAnimationFrame(tick)}}
-function spawn(){let l;do l=Math.random()*5|0;while(l==G.la);G.la=l;const b=G.lvl>=3?Math.min(.22,.05+.01*G.lvl):0,r=Math.random();G.o.push({x:W*(l+.5)/5,y:-30,k:r<b?'b':r<b+F.gold?'g':r<b+F.gold+F.cp?'c':'n'})}
+function spawn(){let l;do l=Math.random()*5|0;while(l==G.la);G.la=l;const b=(G.lvl>=3?Math.min(.22,.05+.01*G.lvl):0)*F.bm,r=Math.random();G.o.push({x:W*(l+.5)/5,y:-30,k:r<b?'b':r<b+F.gold?'g':r<b+F.gold+F.cp?'c':'n'})}
 function up(dt){
 if(G.end>0){G.end-=dt;if(G.end<=0){fin();return}}
 else{G.t+=dt;G.d+=dt*F.ramp;G.lvl=Math.max(G.lvl,1+(G.d/10|0));
 const sl=G.fr>0?F.fz:1;G.fr=Math.max(0,G.fr-dt);
-const v=H*(.13+.016*G.d+.0003*G.d*G.d)*sl;
-G.sp-=dt*sl;if(G.sp<=0){G.sp=Math.max(.17,1.05/(1+G.d*.045));spawn()}
-for(const o of G.o){o.y+=v*dt;if(!o.dead&&o.y>H-60){o.dead=1;if(o.k!='b'){if(Math.random()<F.auto)pop(o);else miss()}}}
+const v=H*(.13+.016*G.d+.0003*G.d*G.d)*sl*F.fall;
+G.sp-=dt*sl;if(G.sp<=0){G.sp=Math.max(.17,1.05/(1+G.d*.045))*F.gap;spawn()}
+for(const o of G.o){o.y+=v*dt;if(!o.dead&&o.y>H-60){o.dead=1;if(o.k!='b'){if(Math.random()<F.auto)pop(o);else bad(o)}}}
 G.o=G.o.filter(o=>!o.dead)}
 G.sk=Math.max(0,G.sk-dt);
 for(const q of G.p){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}
@@ -77,16 +85,16 @@ function bur(o,col,n){for(let i=0;i<n;i++)G.p.push({x:o.x,y:o.y,vx:Math.random()
 function fl(o,s,col){G.p.push({x:o.x,y:o.y-20,vx:0,vy:-70,l:.8,c:col,s})}
 function chk(){if(G.lives<=0&&!G.end)G.end=.7}
 function hurt(){G.sk=.25;try{navigator.vibrate(60)}catch(e){}snd(110,.25)}
-function miss(){G.lives--;G.combo=0;hurt();chk()}
-function pop(o){o.dead=1;const col={b:'#f44',g:'#fc3',c:'#7bf',n:'#4ff'}[o.k];
-if(o.k=='b'){if(Math.random()<F.def){bur(o,'#8f8',8);fl(o,'DEFUSED','#8f8');return}G.lives--;G.combo=0;hurt();bur(o,col,18);chk();return}
+function bad(o){if(G.sh>0){G.sh--;fl(o,'BLOCKED','#9cf');snd(200,.1);return}G.lives--;if(Math.random()>=F.keep)G.combo=0;hurt();chk()}
+function pop(o,ch){o.dead=1;const col={b:'#f44',g:'#fc3',c:'#7bf',n:'#4ff'}[o.k];
+if(o.k=='b'){if(Math.random()<F.def){bur(o,'#8f8',8);fl(o,'DEFUSED','#8f8');return}bad(o);bur(o,col,18);return}
 G.combo++;G.pops++;snd(260+Math.min(G.combo,40)*16);
-const p=Math.round(10*G.lvl*(1+(G.combo/10|0)*F.cm)*(o.k=='g'?5:1));G.score+=p;
+const p=Math.round(10*G.lvl*(1+(G.combo/10|0)*F.cm)*(o.k=='g'?5:1)*F.pts);G.score+=p;
 if(o.k=='c')G.fr=F.ft;
 if(F.wind&&G.combo%F.wind==0&&G.lives<G.m){G.lives++;fl(o,'+❤','#f6a')}
-bur(o,col,10);fl(o,'+'+p,col)}
+bur(o,col,10);fl(o,'+'+p,col);if(!ch&&Math.random()<F.chain){let t,bd=1e9;for(const q of G.o)if(!q.dead&&q.k!='b'&&q.y>0){const d=Math.hypot(q.x-o.x,q.y-o.y);if(d<bd){bd=d;t=q}}if(t)pop(t,1)}}
 c.onpointerdown=e=>{if(!G||G.end>0)return;aud();let b,bd=F.R;for(const o of G.o){if(o.dead)continue;const d=Math.hypot(o.x-e.clientX,o.y-e.clientY);if(d<bd){bd=d;b=o}}if(b)pop(b)};
-function fin(){const g=Math.floor(G.score/25*F.sm),nb=G.score>(S.bs||0);S.sh+=g;S.cy+=g;if(nb)S.bs=G.score;S.bl=Math.max(S.bl||0,G.lvl);S.last=`LVL ${G.lvl} · ${G.pops} pops · ${G.score} pts → +${f(g)} 💎${nb?' · NEW BEST!':''}`;G=null;sv();hub(1);rt()}
+function fin(){const g=Math.floor((G.score/25+G.lvl*G.lvl*F.mile)*F.sm),nb=G.score>(S.bs||0);S.sh+=g;S.cy+=g;if(nb)S.bs=G.score;S.bl=Math.max(S.bl||0,G.lvl);S.last=`LVL ${G.lvl} · ${G.pops} pops · ${G.score} pts → +${f(g)} 💎${nb?' · NEW BEST!':''}`;G=null;sv();hub(1);rt()}
 function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle=`hsl(${240+S.asc*40} 50% ${G.fr>0?16:7}%)`;x.fillRect(0,0,W,H);
 if(G.sk>0)x.translate((Math.random()-.5)*12,(Math.random()-.5)*12);
 const hu=(180+G.lvl*25)%360,hc=`hsl(${hu} 100% 60%)`;
@@ -96,20 +104,21 @@ for(const o of G.o){const col=o.k=='b'?'#f33':o.k=='g'?'#fc3':o.k=='c'?'#7bf':hc
 for(const q of G.p){x.globalAlpha=Math.min(1,q.l*2);x.fillStyle=q.c;if(q.s){x.font='bold 18px system-ui';x.fillText(q.s,q.x,q.y)}else x.fillRect(q.x,q.y,5,5)}
 x.globalAlpha=1;x.fillStyle=hc;x.fillRect(0,0,W*((G.d%10)/10),4);
 x.fillStyle='#fff';x.font='20px system-ui';x.textAlign='left';x.fillText('❤️'.repeat(Math.max(0,G.lives)),12,46);
-x.textAlign='right';x.font='bold 22px system-ui';x.fillText('LVL '+G.lvl,W-12,46);
+if(G.sh>0)x.fillText('🛡'.repeat(G.sh),12,72);x.textAlign='right';x.font='bold 22px system-ui';x.fillText('LVL '+G.lvl,W-12,46);
 x.textAlign='center';x.font='bold 36px system-ui';x.fillText(G.score,W/2,92);
 if(G.combo>1){x.font='bold 16px system-ui';x.fillStyle=hc;x.fillText(`${G.combo} COMBO · x${(1+(G.combo/10|0)*F.cm).toFixed(1)}`,W/2,124)}
 if(G.fr>0){x.fillStyle='#7bf';x.font='bold 16px system-ui';x.fillText(`❄ ${G.fr.toFixed(1)}s`,W/2,148)}
 if(G.t<4&&!G.end){x.globalAlpha=Math.min(1,4-G.t);x.fillStyle='#fff';x.font='bold 18px system-ui';x.fillText('TAP THE ORBS · AVOID ✕',W/2,H/2)}x.globalAlpha=1}
 function hub(on){$('#hub').classList.toggle('hide',!on)}
-function asc(){const g=Math.floor(Math.sqrt(S.cy/800));if(g<1)return;if(!cf){cf=1;rt();return}S.co+=g;S.asc++;S.sh=0;S.cy=0;for(const k in S.lv)if(N.find(n=>n[0]==k)[1]!='C')delete S.lv[k];cf=0;S.last=`Ascended! +${g} ✦ cores. Skills reset, but you’re stronger.`;sv();rt()}
+function allMax(){return N.filter(n=>n[1]!='C'&&L(n[0])<n[4]).length==0}
+function asc(){if(!allMax())return;const g=Math.max(1,Math.floor(Math.sqrt(S.cy/800)));if(!cf){cf=1;rt();return}S.co+=g;S.asc++;S.sh=0;S.cy=0;for(const k in S.lv)if(N.find(n=>n[0]==k)[1]!='C')delete S.lv[k];cf=0;S.last=`Ascended! +${g} ✦ cores. Skills reset, but you’re stronger.`;sv();rt()}
 function rt(){
 $('#hub').style.background=`radial-gradient(circle at 50% 0,hsl(${240+S.asc*40} 60% 20%),#0a0a18 70%)`;
 $('#cur').textContent=`💎 ${f(S.sh)} · ✦ ${S.co} cores · ★ LVL ${S.bl||0}${S.asc?' · ASC '+S.asc:''}`;
 $('#sum').textContent=S.last||'Tap orbs before they hit the line. Never tap ✕. It only gets faster.';
-document.querySelectorAll('#tabs button').forEach((b,i)=>b.className=i==tab?'on':'');
+document.querySelectorAll('#tabs button').forEach((b,i)=>{b.className=i==tab?'on':'';if(i)b.textContent=allMax()?'Ascend ✨':'Ascend'});
 const T=$('#tree');T.innerHTML='';T.style.flexDirection=tab?'column':'row';
-if(tab){const g=Math.floor(Math.sqrt(S.cy/800)),d=document.createElement('div');d.className='card';d.innerHTML=`<div>Ascend to reset skills and 💎 for <b>+${g} ✦ cores</b>.<br>Each core gives +20% shards forever. Spend cores on perks below.</div>`;const b=document.createElement('button');b.textContent=g<1?'Earn more 💎 to ascend':cf?'Tap again to confirm':'Ascend';b.disabled=g<1;b.onclick=asc;d.append(b);T.append(d)}
+if(tab){const sk=N.filter(n=>n[1]!='C'),dn=sk.filter(n=>L(n[0])>=n[4]).length,ok=allMax(),g=Math.max(1,Math.floor(Math.sqrt(S.cy/800))),d=document.createElement('div');d.className='card';d.innerHTML=`<div>${ok?'':`Max every skill to unlock Ascend (${dn}/${sk.length}).<br>`}Ascend to reset skills and 💎 for <b>+${g} ✦ cores</b>.<br>Each core gives +20% shards forever. Spend cores on perks below.</div>`;const b=document.createElement('button');b.textContent=!ok?`Max all skills first (${dn}/${sk.length})`:g<1?'Earn more 💎 to ascend':cf?'Tap again to confirm':'Ascend';b.disabled=!ok;b.onclick=asc;d.append(b);T.append(d)}
 (tab?['C']:['T','P','S','A']).forEach(k=>{const col=document.createElement('div');col.className='col'+(tab?' h':'');if(!tab)col.innerHTML=`<b>${NM[k]}</b>`;
 N.filter(n=>n[1]==k).forEach((n,i,a)=>{const id=n[0],l=L(id),cur=k=='C'?S.co:S.sh,cost=Math.ceil(n[5]*n[6]**l),ok=k=='C'||!i||L(a[i-1][0])>0;
 if(i&&!tab){const ln=document.createElement('div');ln.className='ln'+(ok?' on':'');col.append(ln)}
